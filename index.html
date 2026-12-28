@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusSaathi — Offline-First On-Device AI Student Assistant</title>
+<style>
+:root{--card:#121c30;--ink:#eef3ff;--mut:#9fb0cf;--acc:#38bdf8;--acc2:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0b1220,#101a33 60%,#0b1220);color:var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}
+nav{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:800;font-size:22px}.logo span{color:var(--acc)}
+.badge{border:1px solid #2b3d63;padding:6px 12px;border-radius:99px;color:var(--mut);font-size:13px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:44px 0 14px}h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:18px;max-width:720px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:36px}
+.card{background:var(--card);border:1px solid #223254;border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px}.card p{color:var(--mut);line-height:1.55;font-size:14px}
+textarea,input,select{width:100%;background:#0b1426;border:1px solid #2b3d63;color:var(--ink);border-radius:10px;padding:11px;margin:8px 0;font:inherit}
+button{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#06101f;font-weight:700;padding:11px 18px;border-radius:10px;cursor:pointer}
+.out{background:#0b1426;border:1px solid #223254;border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:14px;line-height:1.55;min-height:44px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}.stat{background:var(--card);border:1px solid #223254;border-radius:14px;padding:16px 20px}.stat b{font-size:24px;display:block}.stat span{color:var(--mut);font-size:13px}
+footer{color:var(--mut);margin-top:44px;font-size:14px;line-height:1.7}
+.pill{display:inline-block;background:#132a44;color:var(--acc);padding:4px 10px;border-radius:99px;font-size:12px;margin:2px}
+</style></head><body><div class="wrap">
+<nav><div class="logo">Campus<span>Saathi</span></div><div class="badge">iQOO TechQuest · Team Sineo</div></nav>
+<h1>Your campus, in your pocket. <em>Even offline.</em></h1>
+<p class="sub">CampusSaathi is an offline-first, on-device AI assistant for students — timetable answers, instant notes summaries, and expense tracking that run on the phone itself. No internet. No data leaving the device.</p>
+<div><span class="pill">On-device AI</span><span class="pill">Offline-first</span><span class="pill">Privacy-first</span><span class="pill">Built for iQOO 16</span></div>
+<div class="stats">
+<div class="stat"><b>0</b><span>internet needed</span></div>
+<div class="stat"><b>3</b><span>student tools in one</span></div>
+<div class="stat"><b>100%</b><span>data stays on device</span></div>
+<div class="stat"><b>2.5 hrs</b><span>hackathon build plan</span></div>
+</div>
+<div class="grid">
+<section class="card"><h3>Smart Timetable</h3><p>VI Sem CSE-4 schedule built in. Pick a day — answered instantly, offline.</p>
+<select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
+<button onclick="showDay()">Show schedule</button><div class="out" id="tt"></div></section>
+<section class="card"><h3>Notes Summariser</h3><p>Paste class notes. CampusSaathi extracts the key points on-device — try it below.</p>
+<textarea id="notes" rows="5">Machine learning is a branch of artificial intelligence that enables systems to learn from data. Supervised learning uses labelled data to train models for classification and regression. Unsupervised learning finds hidden patterns in unlabelled data through clustering. Overfitting occurs when a model memorises training data and fails to generalise. Cross-validation helps estimate model performance on unseen data.</textarea>
+<button onclick="summarise()">Summarise</button><div class="out" id="sum"></div></section>
+<section class="card"><h3>Expense Tracker</h3><p>Track daily spending locally. Nothing is uploaded, ever.</p>
+<input id="expName" placeholder="Expense (e.g. Lunch)"><input id="expAmt" type="number" placeholder="Amount in rupees">
+<button onclick="addExp()">Add expense</button><div class="out" id="expOut">No expenses yet.</div></section>
+</div>
+<section class="card" style="margin-top:18px"><h3>The Problem and Our Solution</h3>
+<p><b>Problem:</b> Students juggle timetables, lengthy notes and daily expenses across scattered apps. Cloud AI needs internet and sends private data out. Students in hostels and low-connectivity areas get left out.</p>
+<p><b>Solution:</b> One assistant that runs on the phone's own AI hardware — fast on the iQOO 16 series, private by design, and useful in a classroom, hostel or bus with zero signal.</p>
+<p><b>Team Sineo:</b> MD Basith (MGIT, CSE) and A. Sindhu. <b>Roadmap:</b> voice input, attendance alerts, exam countdown, Telugu and English support.</p></section>
+<footer>CampusSaathi · iQOO x Reskilll TechQuest Sneak Peek, Hyderabad · 3 January 2027<br>Live MVP — every feature on this page works in your browser, fully offline after load.</footer>
+</div>
+<script>
+const TT={Monday:[["9:10","DPPM"],["10:10","ML / AI Lab"],["1:00","FLAT"],["2:00","ML"],["3:00","Mentoring"]],
+Tuesday:[["9:10","FLAT"],["10:10","ML"],["11:10","DPPM"],["1:00","AI"],["2:00","UHV"],["3:00","Library"]],
+Wednesday:[["9:10","FSD"],["10:10","AI"],["11:10","FLAT"],["1:00","UHV"],["2:00","IOMP"],["3:00","Sports"]],
+Thursday:[["9:10","ML"],["10:10","FSD"],["11:10","DPPM"],["1:00","FSD Lab (till 4:05)"]],
+Friday:[["9:10","AI"],["10:10","UHV"],["11:10","FSD"],["1:00","ML / AI Lab (till 4:05)"]],
+Saturday:[["9:10","ES / IOMP / Cisco"],["1:00","IOMP (till 4:05)"]]};
+function showDay(){var d=document.getElementById('day').value;
+document.getElementById('tt').textContent=d+'\n'+TT[d].map(function(r){return r[0]+'  —  '+r[1]}).join('\n');}
+function summarise(){var t=document.getElementById('notes').value.trim();
+if(!t){document.getElementById('sum').textContent='Paste some notes first.';return;}
+var s=t.split(/(?<=[.!?])\s+/).filter(function(x){return x.length>20});
+var freq={};t.toLowerCase().replace(/[^a-z ]/g,'').split(/\s+/).forEach(function(w){if(w.length>3)freq[w]=(freq[w]||0)+1});
+var scored=s.map(function(x){return{x:x,sc:x.toLowerCase().split(/\s+/).reduce(function(a,w){return a+(freq[w]||0)},0)}});
+scored.sort(function(a,b){return b.sc-a.sc});
+document.getElementById('sum').textContent='Key points:\n- '+scored.slice(0,3).map(function(o){return o.x}).join('\n- ');}
+var exps=[];try{exps=JSON.parse(localStorage.getItem('cs_exp')||'[]')}catch(e){}
+function renderExp(){var tot=exps.reduce(function(a,e){return a+e.amt},0);
+document.getElementById('expOut').textContent=exps.length?exps.map(function(e){return e.name+' — Rs '+e.amt}).join('\n')+'\nTotal: Rs '+tot:'No expenses yet.';}
+function addExp(){var n=document.getElementById('expName').value.trim(),a=+document.getElementById('expAmt').value;
+if(!n||!a)return;exps.push({name:n,amt:a});try{localStorage.setItem('cs_exp',JSON.stringify(exps))}catch(e){}renderExp();}
+showDay();renderExp();
+</script></body></html>
